@@ -1554,6 +1554,34 @@
           "maxLength": null
         },
         {
+          "id": "public.events.is_registerable",
+          "name": "is_registerable",
+          "columnName": "is_registerable",
+          "type": "bool",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": true,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.events.discount_dollars",
+          "name": "discount_dollars",
+          "columnName": "discount_dollars",
+          "type": "int8",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
           "name": "life_groups",
           "type": "life_groups",
           "isRequired": false,
@@ -1566,6 +1594,20 @@
             "id"
           ],
           "isList": false,
+          "isId": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false
+        },
+        {
+          "name": "events_required_information",
+          "type": "events_required_information",
+          "isRequired": false,
+          "kind": "object",
+          "relationName": "events_required_informationToevents",
+          "relationFromFields": [],
+          "relationToFields": [],
+          "isList": true,
           "isId": false,
           "isGenerated": false,
           "sequence": false,
@@ -1603,6 +1645,100 @@
       "uniqueConstraints": [
         {
           "name": "events_pkey",
+          "fields": [
+            "id"
+          ],
+          "nullNotDistinct": false
+        }
+      ]
+    },
+    "events_required_information": {
+      "id": "public.events_required_information",
+      "schemaName": "public",
+      "tableName": "events_required_information",
+      "fields": [
+        {
+          "id": "public.events_required_information.id",
+          "name": "id",
+          "columnName": "id",
+          "type": "int8",
+          "isRequired": true,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": {
+            "identifier": "\"public\".\"events_required_information_id_seq\"",
+            "increment": 1,
+            "start": 1
+          },
+          "hasDefaultValue": false,
+          "isId": true,
+          "maxLength": null
+        },
+        {
+          "id": "public.events_required_information.created_at",
+          "name": "created_at",
+          "columnName": "created_at",
+          "type": "timestamptz",
+          "isRequired": true,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": true,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.events_required_information.event_id",
+          "name": "event_id",
+          "columnName": "event_id",
+          "type": "int8",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.events_required_information.information",
+          "name": "information",
+          "columnName": "information",
+          "type": "text",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "name": "events",
+          "type": "events",
+          "isRequired": false,
+          "kind": "object",
+          "relationName": "events_required_informationToevents",
+          "relationFromFields": [
+            "event_id"
+          ],
+          "relationToFields": [
+            "id"
+          ],
+          "isList": false,
+          "isId": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "events_required_information_pkey",
           "fields": [
             "id"
           ],
@@ -6184,6 +6320,90 @@
           "name": "is_family_admin",
           "columnName": "is_family_admin",
           "type": "bool",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.profiles.shirt_size",
+          "name": "shirt_size",
+          "columnName": "shirt_size",
+          "type": "text",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.profiles.emergency_contact_name",
+          "name": "emergency_contact_name",
+          "columnName": "emergency_contact_name",
+          "type": "text",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.profiles.emergency_contact_phone_number",
+          "name": "emergency_contact_phone_number",
+          "columnName": "emergency_contact_phone_number",
+          "type": "int8",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.profiles.allergies_or_medical_info",
+          "name": "allergies_or_medical_info",
+          "columnName": "allergies_or_medical_info",
+          "type": "text",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": false,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.profiles.is_interested_baptism",
+          "name": "is_interested_baptism",
+          "columnName": "is_interested_baptism",
+          "type": "bool",
+          "isRequired": false,
+          "kind": "scalar",
+          "isList": false,
+          "isGenerated": false,
+          "sequence": false,
+          "hasDefaultValue": true,
+          "isId": false,
+          "maxLength": null
+        },
+        {
+          "id": "public.profiles.disabilities",
+          "name": "disabilities",
+          "columnName": "disabilities",
+          "type": "text",
           "isRequired": false,
           "kind": "scalar",
           "isList": false,

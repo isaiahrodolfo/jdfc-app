@@ -99,14 +99,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "announcement_start": string | null,"created_at": string,"event_type_id": number | null,"id": number,"information": string | null,"is_online": boolean,"life_group_id": number | null,"location": string | null,"repeat_every_days": number | null,"timestamp_end": string | null,"timestamp_start": string | null,"title": string | null
+                    "announcement_start": string | null,"created_at": string,"discount_dollars": number | null,"event_type_id": number | null,"id": number,"information": string | null,"is_online": boolean,"is_registerable": boolean,"life_group_id": number | null,"location": string | null,"repeat_every_days": number | null,"timestamp_end": string | null,"timestamp_start": string | null,"title": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "announcement_start"?: string | null,"created_at"?: string,"event_type_id"?: number | null,"id"?: number,"information"?: string | null,"is_online"?: boolean,"life_group_id"?: number | null,"location"?: string | null,"repeat_every_days"?: number | null,"timestamp_end"?: string | null,"timestamp_start"?: string | null,"title"?: string | null
+                    "announcement_start"?: string | null,"created_at"?: string,"discount_dollars"?: number | null,"event_type_id"?: number | null,"id"?: number,"information"?: string | null,"is_online"?: boolean,"is_registerable"?: boolean,"life_group_id"?: number | null,"location"?: string | null,"repeat_every_days"?: number | null,"timestamp_end"?: string | null,"timestamp_start"?: string | null,"title"?: string | null
                   }
                   Update: {
-                    "announcement_start"?: string | null,"created_at"?: string,"event_type_id"?: number | null,"id"?: number,"information"?: string | null,"is_online"?: boolean,"life_group_id"?: number | null,"location"?: string | null,"repeat_every_days"?: number | null,"timestamp_end"?: string | null,"timestamp_start"?: string | null,"title"?: string | null
+                    "announcement_start"?: string | null,"created_at"?: string,"discount_dollars"?: number | null,"event_type_id"?: number | null,"id"?: number,"information"?: string | null,"is_online"?: boolean,"is_registerable"?: boolean,"life_group_id"?: number | null,"location"?: string | null,"repeat_every_days"?: number | null,"timestamp_end"?: string | null,"timestamp_start"?: string | null,"title"?: string | null
                   }
                   Relationships: [
                     {
@@ -114,6 +114,26 @@ isOneToOne: false
       columns: ["life_group_id"]
 isOneToOne: false
       referencedRelation: "life_groups"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"events_required_information": {
+                  Row: {
+                    "created_at": string,"event_id": number | null,"id": number,"information": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event_id"?: number | null,"id"?: number,"information"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"event_id"?: number | null,"id"?: number,"information"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "events_required_information_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
       referencedColumns: ["id"]
     }
                   ]
@@ -287,14 +307,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_link": string | null,"birthday": string | null,"facebook_link": string | null,"family_id": number | null,"full_name": string | null,"id": string,"instagram_link": string | null,"is_family_admin": boolean | null,"is_life_group_admin": boolean,"life_group_id": number | null,"life_group_role_id": number | null,"track_id": number | null,"updated_at": string | null
+                    "allergies_or_medical_info": string | null,"avatar_link": string | null,"birthday": string | null,"disabilities": string | null,"emergency_contact_name": string | null,"emergency_contact_phone_number": number | null,"facebook_link": string | null,"family_id": number | null,"full_name": string | null,"id": string,"instagram_link": string | null,"is_family_admin": boolean | null,"is_interested_baptism": boolean | null,"is_life_group_admin": boolean | null,"life_group_id": number | null,"life_group_role_id": number | null,"shirt_size": string | null,"track_id": number | null,"updated_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_link"?: string | null,"birthday"?: string | null,"facebook_link"?: string | null,"family_id"?: number | null,"full_name"?: string | null,"id": string,"instagram_link"?: string | null,"is_family_admin"?: boolean | null,"is_life_group_admin"?: boolean,"life_group_id"?: number | null,"life_group_role_id"?: number | null,"track_id"?: number | null,"updated_at"?: string | null
+                    "allergies_or_medical_info"?: string | null,"avatar_link"?: string | null,"birthday"?: string | null,"disabilities"?: string | null,"emergency_contact_name"?: string | null,"emergency_contact_phone_number"?: number | null,"facebook_link"?: string | null,"family_id"?: number | null,"full_name"?: string | null,"id": string,"instagram_link"?: string | null,"is_family_admin"?: boolean | null,"is_interested_baptism"?: boolean | null,"is_life_group_admin"?: boolean | null,"life_group_id"?: number | null,"life_group_role_id"?: number | null,"shirt_size"?: string | null,"track_id"?: number | null,"updated_at"?: string | null
                   }
                   Update: {
-                    "avatar_link"?: string | null,"birthday"?: string | null,"facebook_link"?: string | null,"family_id"?: number | null,"full_name"?: string | null,"id"?: string,"instagram_link"?: string | null,"is_family_admin"?: boolean | null,"is_life_group_admin"?: boolean,"life_group_id"?: number | null,"life_group_role_id"?: number | null,"track_id"?: number | null,"updated_at"?: string | null
+                    "allergies_or_medical_info"?: string | null,"avatar_link"?: string | null,"birthday"?: string | null,"disabilities"?: string | null,"emergency_contact_name"?: string | null,"emergency_contact_phone_number"?: number | null,"facebook_link"?: string | null,"family_id"?: number | null,"full_name"?: string | null,"id"?: string,"instagram_link"?: string | null,"is_family_admin"?: boolean | null,"is_interested_baptism"?: boolean | null,"is_life_group_admin"?: boolean | null,"life_group_id"?: number | null,"life_group_role_id"?: number | null,"shirt_size"?: string | null,"track_id"?: number | null,"updated_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -417,7 +437,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "is_family_admin_for":
+{ Args: { "target_family_id": number }; Returns: boolean
+                           }
           }
           Enums: {
             [_ in never]: never

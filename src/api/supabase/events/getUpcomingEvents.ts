@@ -12,6 +12,7 @@ export type UpcomingEvent = {
   repeatEveryDays: number | null;
   eventTypeId: number | null;
   lifeGroupId: number | null;
+  is_registerable: boolean;
 };
 
 type getUpcomingEventsProps = {
@@ -102,6 +103,7 @@ export async function getUpcomingEvents({
             repeatEveryDays: event.repeat_every_days ?? null,
             eventTypeId: event.event_type_id,
             lifeGroupId: event.life_group_id,
+            is_registerable: event.is_registerable ?? false,
           };
         });
       }
@@ -126,7 +128,8 @@ export async function getUpcomingEvents({
       is_online,
       repeat_every_days,
       event_type_id,
-      life_group_id
+      life_group_id,
+      is_registerable
       `,
     )
     .or("location.not.is.null,is_online.eq.true")
@@ -170,6 +173,7 @@ export async function getUpcomingEvents({
         repeatEveryDays: event.repeat_every_days ?? null,
         eventTypeId: event.event_type_id,
         lifeGroupId: event.life_group_id,
+        is_registerable: event.is_registerable ?? false,
       };
     }),
   ];

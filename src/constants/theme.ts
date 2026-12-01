@@ -26,6 +26,7 @@ const COLORS = {
 
   BLUE_1: "#83C5E7",
   BLUE_2: "#49B7F1",
+  BLUE_3: "#0F7DC3",
   BLUE_LIGHT: "#B1E2FB",
   BLUE_DARK: "#162027",
 
@@ -93,6 +94,12 @@ export const Colors = {
     purpleSecondaryEnabled: COLORS.PURPLE_1,
     purpleSecondaryDisabled: COLORS.PURPLE_LIGHT,
 
+    // Buttons
+    buttonImportant: COLORS.BLUE_3,
+
+    // Dividing Line
+    dividingLinePrimary: COLORS.INDIGO_2,
+
     sundayService: COLORS.WHITE,
     prayerService: COLORS.GRAY_LIGHT,
     lifeGroup: "#D26A20", // TODO: make this type-safe and add a light mode version of it
@@ -149,6 +156,12 @@ export const Colors = {
     purplePrimaryDisabled: COLORS.INDIGO_5,
     purpleSecondaryEnabled: COLORS.PURPLE_1,
     purpleSecondaryDisabled: COLORS.PURPLE_LIGHT,
+
+    // Buttons
+    buttonImportant: COLORS.BLUE_3,
+
+    // Dividing Line
+    dividingLinePrimary: COLORS.INDIGO_2,
 
     sundayService: COLORS.WHITE,
     prayerService: COLORS.GRAY_LIGHT,

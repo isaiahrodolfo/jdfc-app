@@ -1,4 +1,6 @@
+import ButtonBig from "@/components/buttons/ButtonBig";
 import PreviewTitleCard from "@/components/cards/PreviewTitleCard";
+import DividingLine from "@/components/miscellaneous/DividingLine";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -14,6 +16,7 @@ export default function InfoPageWrapper() {
     location,
     isOnline,
     information,
+    isRegisterable,
   } = useLocalSearchParams();
   const { theme, fonts } = useTheme();
 
@@ -35,7 +38,7 @@ export default function InfoPageWrapper() {
         />
         <View style={{ height: "100%" }}>
           <PreviewTitleCard
-            eventTypeId={Number(eventTypeId.toString())}
+            eventTypeId={Number(eventTypeId?.toString())}
             title={title ? title.toString() : ""}
             subtitle={subtitle ? subtitle.toString() : undefined}
             category={category ? category.toString() : undefined}
@@ -50,37 +53,53 @@ export default function InfoPageWrapper() {
           />
 
           <View style={[styles.container, { top: 192 }]}>
-            <View style={styles.informationContainer}>
+            <View style={styles.mainListContainer}>
+              {/* Registration */}
+              {isRegisterable && (
+                <View style={styles.mainListContainer}>
+                  <ButtonBig
+                    text={"Register"}
+                    textColor={theme.text}
+                    backgroundColor={theme.buttonImportant}
+                    onButtonPress={function (): void {
+                      throw new Error("Function not implemented.");
+                    }}
+                  />
+                  <DividingLine color={theme.dividingLinePrimary} />
+                </View>
+              )}
               {/* Information */}
-              <Text
-                style={[
-                  styles.h2,
-                  {
-                    fontFamily: fonts.family,
-                    fontSize: fonts.sizes.h2,
-                    color: theme.textAlt,
-                    fontWeight: "bold",
-                    textTransform: "uppercase",
-                  },
-                ]}
-              >
-                Information
-              </Text>
-              <View
-                style={[
-                  styles.informationTextContainer,
-                  { backgroundColor: theme.secondary },
-                ]}
-              >
+              <View style={styles.informationContainer}>
                 <Text
-                  style={{
-                    fontFamily: fonts.family,
-                    fontSize: fonts.sizes.h6,
-                    color: theme.textAlt,
-                  }}
+                  style={[
+                    styles.h2,
+                    {
+                      fontFamily: fonts.family,
+                      fontSize: fonts.sizes.h2,
+                      color: theme.textAlt,
+                      fontWeight: "bold",
+                      textTransform: "uppercase",
+                    },
+                  ]}
                 >
-                  {information}
+                  Information
                 </Text>
+                <View
+                  style={[
+                    styles.informationTextContainer,
+                    { backgroundColor: theme.secondary },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontFamily: fonts.family,
+                      fontSize: fonts.sizes.h6,
+                      color: theme.textAlt,
+                    }}
+                  >
+                    {information}
+                  </Text>
+                </View>
               </View>
             </View>
           </View>
@@ -96,8 +115,11 @@ const styles = StyleSheet.create({
     paddingTop: 36,
   },
   h2: {},
+  mainListContainer: {
+    gap: 24,
+  },
   informationContainer: {
-    gap: 16,
+    gap: 12,
   },
   informationTextContainer: {
     padding: 20,

@@ -112,6 +112,7 @@ export default function Home() {
     location,
     isOnline,
     information,
+    isRegisterable,
   }: {
     eventTypeId: number;
     title: string;
@@ -122,6 +123,7 @@ export default function Home() {
     location?: string;
     isOnline?: boolean;
     information?: string;
+    isRegisterable?: boolean;
   }) => {
     // Navigate to a detailed view
     router.push({
@@ -137,6 +139,7 @@ export default function Home() {
         location: location,
         isOnline: isOnline?.toString(),
         information: information,
+        isRegisterable: isRegisterable?.toString(),
       },
     });
   };
@@ -327,6 +330,7 @@ export default function Home() {
                   isOnline: upcomingEvent.is_online,
                   information: upcomingEvent.information,
                   category: convertEventTypeIdToName(upcomingEvent.eventTypeId),
+                  isRegisterable: upcomingEvent.is_registerable,
                 })
               }
             />

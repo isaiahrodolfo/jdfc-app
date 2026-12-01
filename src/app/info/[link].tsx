@@ -20,6 +20,8 @@ export default function InfoPageWrapper() {
   } = useLocalSearchParams();
   const { theme, fonts } = useTheme();
 
+  console.log(isRegisterable);
+
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: theme.primary }}
@@ -55,7 +57,7 @@ export default function InfoPageWrapper() {
           <View style={[styles.container, { top: 192 }]}>
             <View style={styles.mainListContainer}>
               {/* Registration */}
-              {isRegisterable && (
+              {isRegisterable?.toString() === "true" && (
                 <View style={styles.mainListContainer}>
                   <ButtonBig
                     text={"Register"}
